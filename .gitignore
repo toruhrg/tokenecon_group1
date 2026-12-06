@@ -1,2 +1,7 @@
 # macOS Finder metadata
 .DS_Store
+
+# Node and build output
+node_modules/
+dist/
+dist-artifact/
