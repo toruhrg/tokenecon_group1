@@ -5,7 +5,7 @@
 **Goal:** a polished, mobile-friendly, bilingual (EN/JA) mock website that walks the class through our token economy in 7 minutes, opened by QR code.
 
 **How to use this file:**
-- Paste each phase's prompt into Claude Code in order.
+- Follow each phase in order.
 - After each phase, check the "Done when" list, then commit and push. GitHub Pages redeploys automatically.
 - If time runs short, skip items marked SHOULD or COULD, never MUST.
 
@@ -47,17 +47,17 @@ Each page is tagged with the white paper section it covers, and with MUST, SHOUL
 ## 2. Page specifications
 
 ### Home `/`
-- **Hero:** "Disaster relief that is fast **and** verifiable." / 「速くて、確かめられる災害支援。」
-- **Subtitle:** one line on 義援金 (trusted but slow) vs 支援金 (fast but unverifiable).
+- **Hero:** "Disaster relief that is fast **and** verifiable."
+- **Subtitle:** one line on Gienkin (trusted but slow) vs Shienkin (fast but unverifiable).
 - **Three stat cards with sources:**
-  - about 15% of Tohoku 義援金 reached victims after 3 months
+  - about 15% of Tohoku Gienkin reached victims after 3 months
   - 74.1% uneasy about how donations are used
-  - Noto: ¥78.3bn in Ishikawa's 義援金 accounts
+  - Noto: ¥78.3bn in Ishikawa's Gienkin accounts
 - **Buttons:** "See the problem" and "Try a demo donation".
 - **"How it works in 4 icons" strip:** Escrow → AI + validators check → ZK proof → Trust Badge.
 
 ### Problem `/problem`
-- **Section A, Two channels:** a side-by-side comparison card, 義援金 vs 支援金 (speed, verifiability, who decides).
+- **Section A, Two channels:** a side-by-side comparison card, Gienkin vs Shienkin (speed, verifiability, who decides).
 - **Section B, Market failure:** adverse selection (before giving) + moral hazard (after giving), Hansmann's "contract failure". Two short cards.
 - **Section C, Interactive trust game** (MUST, this is the economics centrepiece):
   - A game tree or payoff table with (donor, NPO) payoffs: (0,0), (+20,+10), (-100,+100).
@@ -145,13 +145,13 @@ Each page is tagged with the white paper section it covers, and with MUST, SHOUL
 - **Lesson from Optimism** callout (Citizens' House paused for low participation).
 - **Mock proposals list** (3 items), each with a status and a tally bar:
   1. "Raise stake ratio from 1.8× to 2.0× of tranche" (optimistic approval, 6% veto so far, passes in 3 days)
-  2. "Approve validator: Minami-Sora 社協 staff member" (approval voting)
+  2. "Approve validator: Minami-Sora Social Welfare Council staff member" (approval voting)
   3. "Emergency Council released 2,000,000 TSG from reserve, ratify?" (ratification vote)
 - **SHOULD:** a "Try voting rules" mini-widget that uses Lecture 6's 9-voter example (4: A>C>B, 3: B>C>A, 2: C>B>A) and shows that majority → A, Borda → C, runoff → B. Point: the rule changes the winner, so we chose approval voting for validator elections.
 
 ### Verify `/verify` (SHOULD)
 - **ZK / Merkle demo:**
-  - **Step 1:** the city's list of 8 fictional 罹災証明書 IDs is hashed into a Merkle tree, and the root is shown (the only thing on chain).
+  - **Step 1:** the city's list of 8 fictional disaster certificate IDs is hashed into a Merkle tree, and the root is shown (the only thing on chain).
   - **Step 2:** pick a certificate. Show the Merkle path (the sibling hashes) and verify it with real SHA-256.
   - **Step 3:** tamper with one character and watch the verification fail (Lecture 4's hash demo).
   - **Note:** "Simplified: a real system wraps this check in a zk-SNARK (Semaphore-style group membership) so even the leaf is hidden; the verifier only learns 'yes'."
@@ -163,7 +163,7 @@ Each page is tagged with the white paper section it covers, and with MUST, SHOUL
     - vendor not on the approved list
     - payout to a wallet linked to NPO staff
   - The output is a risk score (0 to 100) and a short report.
-  - **Label:** "Rules simulated in the browser; in our final version, this is a Claude skill (relief-audit-agent)."
+  - **Label:** "Rules simulated in the browser; in our final version, this is an AI agent skill (relief-audit-agent)."
 
 ### NPO dashboard `/npo` (SHOULD)
 - Role switch: "View as NPO: Kizuna Care Link".
@@ -242,7 +242,7 @@ verifyProof(leaf, proof, root): Promise<boolean>
 
 ---
 
-## 6. Build phases with copy-paste prompts for Claude Code
+## 6. Build phases with copy-paste prompts
 
 ### Phase 1: Scaffold and deploy (MUST, ~45 min)
 > Read CLAUDE.md, docs/PROJECT_BRIEF.md and docs/MASTER_PLAN.md fully. Then set up the project:
@@ -289,7 +289,7 @@ verifyProof(leaf, proof, root): Promise<boolean>
 > Build `/token`: the three asset cards, the allocation pie and table, the "why donors never hold TSG" callout, and the valuation calculator.
 > - Show the formulas with substituted numbers.
 > - Add the scenario buttons and the "Professor's example" button. It must show about ¥41.7bn.
-> - Format yen with 億/万 in Japanese and bn/m in English.
+> - Format yen with oku/man in Japanese and bn/m in English.
 >
 > Build `/governance` with the four cards, the Optimism lesson, mock proposals and, if time allows, the voting-rules widget (majority / Borda / runoff on the Lecture 6 example). Commit.
 
@@ -312,7 +312,7 @@ verifyProof(leaf, proof, root): Promise<boolean>
 ### Phase 8: Polish and QA (MUST, ~1 h)
 > Do a full QA pass:
 > - every page at 375px, 768px and 1280px; fix any overflow
-> - `i18n:check` is clean, and review the Japanese for natural です・ます調
+> - `i18n:check` is clean, and review the Japanese for natural desu/masu style
 > - no em dashes in any copy
 > - every real statistic has a source link
 > - the "Demo data" label is on all fictional data
@@ -323,39 +323,7 @@ verifyProof(leaf, proof, root): Promise<boolean>
 >
 > Report anything you could not fix. Commit and push.
 
-### Phase 9: AI audit agent as a Claude skill (COULD, for the final; mention it in the mid-term)
-> Using `.claude/skills/relief-audit-agent/SKILL.md`, run the skill on each tranche's evidence in `src/data/`. Save the reports as `src/data/auditReports.ts` (EN and JA), and show them in the AI audit panel with the label "Generated by our Claude skill". Commit.
-
----
-
-## 7. Schedule (today is Sun Dec 6)
-| When | Do |
-|---|---|
-| Sun night | Phase 1 + Phase 2 (scaffold, deploy, data, tests) |
-| Mon morning | Phase 3 + Phase 4 (the core demo) |
-| Mon afternoon | Phase 5 + Phase 6 (token, governance, roadmap, QR) |
-| Mon evening | Phase 7 if time allows; Phase 8 QA; groupmates proofread the Japanese on their phones |
-| Mon night | Rehearse the 7-minute demo twice with a timer; print or screenshot the QR |
-| Tue 9:00 | Present |
-
-**Splitting work across 5 members:**
-- 1 person drives Claude Code.
-- 1 checks facts and sources.
-- 1 proofreads the Japanese.
-- 1 makes 3 to 4 backup slides (in case the Wi-Fi fails).
-- 1 rehearses the script and times it.
-
----
-
-## 8. Seven-minute demo script (presentation order)
-| Time | Page | Say / do |
-|---|---|---|
-| 0:00 to 0:45 | Home | 義援金 is trusted but slow (15% after 3 months); 支援金 is fast but unverifiable; 74.1% are uneasy. |
-| 0:45 to 1:45 | Problem | Adverse selection + moral hazard. Trust game: click "No tools" (Divert), then "Tsunagu" (Deliver). Explain `p × (S+R) ≥ 0.9T`. |
-| 1:45 to 2:30 | Compare | Gitcoin, Alice, WFP: what they solve and the four gaps we fill. This answers the professor's feedback. |
-| 2:30 to 4:30 | Campaign detail → Donate → Verify | Donate ¥5,000 live. Show the escrow. Show the AI-flagged duplicate invoice → run the validator review → the tranche releases, the badge rises. Show the Merkle proof, then tamper with it so it fails. |
-| 4:30 to 5:45 | Token | Three assets, and why donors never hold TSG. Valuation: base ¥4/TSG in 2031, PV about ¥1.17/TSG. Click the "Professor's example" to show the method matches. |
-| 5:45 to 6:30 | Governance | Scope / voting / depth / efficiency; the Optimism lesson; Emergency Council for the first 72 hours. |
-| 6:30 to 7:00 | Roadmap + QR | Next steps (testnet, a pilot city, a Claude skill agent). Show the QR. |
+### Phase 9: AI audit agent as a skill (COULD, for the final; mention it in the mid-term)
+> Using `.claude/skills/relief-audit-agent/SKILL.md`, run the skill on each tranche's evidence in `src/data/`. Save the reports as `src/data/auditReports.ts` (EN and JA), and show them in the AI audit panel with the label "Generated by our AI agent skill". Commit.
 
 **Backup:** if the live site fails, run `npm run dev` locally or use the screenshots.

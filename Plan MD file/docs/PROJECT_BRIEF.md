@@ -4,17 +4,17 @@ The source of truth for all website content. Facts in sections 3 and 5 are real 
 
 ## 1. Summary
 After a disaster in Japan, donors face a bad choice:
-- **義援金 (gienkin):** given through the Red Cross or community chests. Trusted but slow. Three months after the 2011 earthquake, only about 15% had reached victims.
-- **支援金 (shienkin):** given to NPOs working on the ground. Fast, but donors cannot check how it is spent.
+- **Gienkin (義援金):** given through the Red Cross or community chests. Trusted but slow. Three months after the 2011 earthquake, only about 15% had reached victims.
+- **Shienkin (支援金):** given to NPOs working on the ground. Fast, but donors cannot check how it is spent.
 
 Donors cannot tell honest NPOs from weak or fraudulent ones before giving (adverse selection), and they cannot monitor spending afterwards (moral hazard). So frontline relief is underfunded exactly when it is needed most.
 
-Tsunagu makes 支援金 fast **and** verifiable:
+Tsunagu makes Shienkin fast **and** verifiable:
 1. Donations are made in **JPYC** (a yen stablecoin, 1 JPYC = ¥1).
 2. They sit in a **milestone escrow** smart contract and are released in tranches.
 3. Each NPO posts a **stake** in our token, **TSG**, which is slashed if diversion is proven.
 4. Every milestone is checked first by an **AI audit agent** and then by **staked validators**.
-5. A **zero-knowledge proof** shows that payouts went to holders of valid 罹災証明書 (disaster damage certificates), without revealing who they are.
+5. A **zero-knowledge proof** shows that payouts went to holders of valid disaster damage certificates (罹災証明書), without revealing who they are.
 6. Each verified delivery raises the NPO's **soulbound "Trust Badge"** (an SBT that cannot be bought or sold).
 
 Honest NPOs build reputation across disasters, and cheating becomes more costly than delivering.
@@ -28,8 +28,8 @@ Honest NPOs build reputation across disasters, and cheating becomes more costly 
   4. roadmap
   5. team
   6. risks and how we address them
-- **Prototype:** a web app shared by QR code on presentation day (Lecture 1 p.6). This year the professor recommends Claude Code skills over Replit.
-- **AI agent:** each group should build an AI agent with Claude skills that does part of the final work (Lectures 1 and 6).
+- **Prototype:** a web app shared by QR code on presentation day (Lecture 1 p.6). This year the professor recommends AI agent skills over Replit.
+- **AI agent:** each group should build an AI agent with skills that does part of the final work (Lectures 1 and 6).
 
 **Mid-term presentation (Dec 8 and 15):**
 - 7 minutes to present, then a 3 to 4 minute feedback "cold call" from another group.
@@ -52,15 +52,15 @@ Honest NPOs build reputation across disasters, and cheating becomes more costly 
 ## 3. The problem: real facts (show with sources)
 | Fact | Source |
 |---|---|
-| Tohoku 2011: by June 3, 2011, about ¥251.4bn of 義援金 had been collected, but only about ¥37bn (about 15%) had reached victims. Bottlenecks: damage checks and municipal staff. | J-CAST, Jun 10 2011: https://www.j-cast.com/2011/06/10097934.html?p=all |
-| Donations for the 2011 earthquake totalled about ¥600bn (6,000億円), from 85.12 million donors. | 寄付白書2012 summary: https://jfra.jp/documents/GJ2012_summary.pdf |
-| Noto 2024: Ishikawa's three 義援金 accounts (prefecture, Red Cross branch, community chest) held about ¥78.3bn (783億円) as of Jan 20, 2025. | Ishikawa Prefecture: https://www.pref.ishikawa.lg.jp/kisya/r6-1/documents/0121_15_kenfukukikakuchousei1.pdf |
-| 74.1% of people in Japan feel uneasy about whether donated money is used properly. | 寄付白書2025, figure as corrected by JFRA: https://jfra.jp/pdf/gj2025_correction.pdf |
+| Tohoku 2011: by June 3, 2011, about ¥251.4bn of Gienkin had been collected, but only about ¥37bn (about 15%) had reached victims. Bottlenecks: damage checks and municipal staff. | J-CAST, Jun 10 2011: https://www.j-cast.com/2011/06/10097934.html?p=all |
+| Donations for the 2011 earthquake totalled about ¥600bn (600 billion yen), from 85.12 million donors. | Donation White Paper 2012 summary: https://jfra.jp/documents/GJ2012_summary.pdf |
+| Noto 2024: Ishikawa's three Gienkin accounts (prefecture, Red Cross branch, community chest) held about ¥78.3bn (78.3 billion yen) as of Jan 20, 2025. | Ishikawa Prefecture: https://www.pref.ishikawa.lg.jp/kisya/r6-1/documents/0121_15_kenfukukikakuchousei1.pdf |
+| 74.1% of people in Japan feel uneasy about whether donated money is used properly. | Donation White Paper 2025, figure as corrected by JFRA: https://jfra.jp/pdf/gj2025_correction.pdf |
 | Reasons people don't donate (2013 survey): not enough information 42.0%, distrust 35.2%. | Cabinet Secretariat reference: https://www.cas.go.jp/jp/seisaku/kyojo/dai1/sankou.pdf |
-| After the Noto quake, scam calls pretended to collect 義援金. | Business Insider Japan, Jan 19 2024: https://www.businessinsider.jp/article/281291/ |
-| ¥2,646,020 of 24時間テレビ donations were embezzled at 日本海テレビ (announced Nov 28, 2023). | Tokyo Sports: https://www.tokyo-sports.co.jp/articles/-/284236 |
-| #web3prayforjapan crypto donations were converted to yen and passed to 赤い羽根共同募金, so the on-chain trail ended at conversion. | CoinPost: https://coinpost.jp/?p=502277 |
-| Individual donations in Japan in 2024: ¥2.0261 trillion, of which ふるさと納税 was ¥1.2728 trillion (¥753.3bn excluding it). | 寄付白書2025 release: https://webtan.impress.co.jp/r/prtimes/items/000000049.000059179 |
+| After the Noto quake, scam calls pretended to collect Gienkin. | Business Insider Japan, Jan 19 2024: https://www.businessinsider.jp/article/281291/ |
+| ¥2,646,020 of 24-Hour TV donations were embezzled at Nihonkai TV (announced Nov 28, 2023). | Tokyo Sports: https://www.tokyo-sports.co.jp/articles/-/284236 |
+| #web3prayforjapan crypto donations were converted to yen and passed to the Red Feather Community Chest, so the on-chain trail ended at conversion. | CoinPost: https://coinpost.jp/?p=502277 |
+| Individual donations in Japan in 2024: ¥2.0261 trillion, of which Furusato Nozei was ¥1.2728 trillion (¥753.3bn excluding it). | Donation White Paper 2025 release: https://webtan.impress.co.jp/r/prtimes/items/000000049.000059179 |
 | Japan gives 0.16% of income, the lowest in the G7. | CAF World Giving Report 2025: https://kyodonewsprwire.jp/release/202507212441 |
 
 ## 4. Market failure and game model
@@ -82,12 +82,12 @@ Honest NPOs build reputation across disasters, and cheating becomes more costly 
 | **Gitcoin** (public goods, quadratic funding; $60M+ to 3,715 projects per gitcoin.co/about) | Fixes free-riding in public-goods funding: decides how to split a matching pool. | Does not monitor whether a funded team actually delivers. QF needs Sybil resistance. No disaster eligibility checks. |
 | **Alice** (2017 pilot with St Mungo's, UK) | Donations on Ethereum held until the charity's project goal is confirmed. | Closest to us, but a small pilot. Outcome checks rely on appointed validators with no stake. No privacy layer for beneficiaries. Not in Japan. |
 | **WFP Building Blocks** (refugee aid, Jordan) | Permissioned blockchain for one agency's aid payments. Cuts bank fees. | Run by a single agency, built for efficiency rather than donor trust. Donors cannot verify it. |
-| **Japanese channels** (Red Cross 義援金, community chest NPO funds such as ボラサポ, ふるさと納税 disaster donations) | Trusted but slow (義援金), or fast but hard to verify (NPO 支援金). ふるさと納税 funds municipal budgets. | No channel is both fast and verifiable. |
+| **Japanese channels** (Red Cross Gienkin, community chest NPO funds such as Borasapo, Furusato Nozei disaster donations) | Trusted but slow (Gienkin), or fast but hard to verify (NPO Shienkin). Furusato Nozei funds municipal budgets. | No channel is both fast and verifiable. |
 
 **Still unsolved (our four answers):**
 1. **Fast and verifiable at the same time.** Tranches let money move in days while each release is checked.
 2. **A cost to cheating, not just visibility.** Staked NPOs and staked validators have money on the line. Transparency alone is not accountability.
-3. **Last-mile proof without exposing victims.** A ZK membership proof is checked against the city's 罹災証明書 list. Only a Merkle root goes on chain.
+3. **Last-mile proof without exposing victims.** A ZK membership proof is checked against the city's disaster damage certificate list. Only a Merkle root goes on chain.
 4. **Reputation that carries across disasters.** Non-transferable SBT Trust Badges turn a one-shot game into a repeated game, which fixes adverse selection for the next disaster.
 
 ## 6. Mechanism: how a donation moves
@@ -100,7 +100,7 @@ Honest NPOs build reputation across disasters, and cheating becomes more costly 
    - flags unusual wallet flows (for example, funds sent back to insiders)
    - outputs a risk score and a short report
 5. **Validators:** 3 randomly chosen staked validators review the claim. A random cross-check calls a sample of beneficiaries. A 2-of-3 approval is needed. A wrong approval slashes the validator.
-6. **ZK eligibility proof:** the NPO proves that its cash payouts went to holders of valid 罹災証明書. The city publishes the Merkle root of its certificate list, and the verifier contract learns only "yes".
+6. **ZK eligibility proof:** the NPO proves that its cash payouts went to holders of valid disaster damage certificates. The city publishes the Merkle root of its certificate list, and the verifier contract learns only "yes".
 7. **Release:** the tranche is released. If the NPO misses a deadline or diversion is proven, the escrow freezes, the stake is slashed and the remaining funds are refunded or redirected by DAO vote.
 8. **Reputation:** each verified tranche raises the NPO's Trust Badge score (`mintReputationBadge(address npo, uint256 score)`).
 
@@ -151,14 +151,14 @@ Honest NPOs build reputation across disasters, and cheating becomes more costly 
 
 | Input | Base value | Reasoning |
 |---|---|---|
-| D | ¥100bn per year (1,000億円) | Disaster donations in a big-disaster year. Noto 2024: Ishikawa's 義援金 alone was ¥78.3bn; plus about ¥6.4bn from large companies in the first two months (経団連, via 寄付白書プラス2024: https://jfra.jp/wp/wp-content/uploads/2024/06/fb598bc8ceecc769cba068d94c49e144.pdf); plus over ¥1.7bn on さとふる's disaster site (https://netshop.impress.co.jp/r/prtimes/items/000001229.000025119). |
+| D | ¥100bn per year (1,000 billion yen) | Disaster donations in a big-disaster year. Noto 2024: Ishikawa's Gienkin alone was ¥78.3bn; plus about ¥6.4bn from large companies in the first two months (Keidanren, via Donation White Paper Plus 2024: https://jfra.jp/wp/wp-content/uploads/2024/06/fb598bc8ceecc769cba068d94c49e144.pdf); plus over ¥1.7bn on Satofuru's disaster site (https://netshop.impress.co.jp/r/prtimes/items/000001229.000025119). |
 | s | 2% | About the size of the largest single channels after the Red Cross: さとふる ≈ 1.7%; docomo's Noto fundraiser ¥712.7m ≈ 0.7% (https://www.docomo.ne.jp/corporate/csr/social/charity/report/noto_202401/). |
 | M* | 100,000,000 TSG | Design choice. |
 | f | 0.5 | Reserve, stakes and vesting lock half. |
 | V | 10 per year | Assumption: an average holding period of about 5 weeks. |
 
 **Results:**
-- Y = D × s = ¥2.0bn (20億円) of donations secured per year.
+- Y = D × s = ¥2.0bn (2.0 billion yen) of donations secured per year.
 - Utility value in the target year (2031) = Y / (f × V) = ¥400m, i.e. **¥4 per TSG**.
 - Present value at r = 30% over 5 years: ¥400m / 1.3^5 ≈ **¥108m**.
 
@@ -188,7 +188,7 @@ Honest NPOs build reputation across disasters, and cheating becomes more costly 
 - slashing appeals
 - the fee rate and the stake ratio
 - deploying the disaster reserve
-- which disasters are eligible (events where 災害救助法 applies)
+- which disasters are eligible (events where the Disaster Relief Act applies)
 
 It does **not** vote on which individual victims get aid. Municipalities and NPOs decide that, and personal data never goes on chain.
 
@@ -199,7 +199,7 @@ It does **not** vote on which individual victims get aid. Municipalities and NPO
 - An **Emergency Council** (5 of 7 multisig, elected) can release reserve funds in the first 72 hours after a disaster. The full DAO must ratify within 30 days or the Council is removed.
 - NPOs and validators hold Trust Badges. A badge-holder vote (one badge, one vote) can veto changes to slashing rules, so token whales cannot rewrite the rules that punish them.
 
-**Depth.** Token holders are not asked to judge receipts. The AI audit agent and staked expert validators (accountants, 社会福祉協議会 staff, local volunteers) do that.
+**Depth.** Token holders are not asked to judge receipts. The AI audit agent and staked expert validators (accountants, Social Welfare Council staff, local volunteers) do that.
 
 **Efficiency.** Delegation, optimistic approval and the Emergency Council keep turnout needs low.
 
@@ -215,9 +215,9 @@ It does **not** vote on which individual victims get aid. Municipalities and NPO
 | When | Milestone |
 |---|---|
 | Dec 2026 | Mock website + draft white paper (mid-term) |
-| Jan 2027 | Final presentation: prototype, white paper, AI audit agent (Claude skill) |
+| Jan 2027 | Final presentation: prototype, white paper, AI audit agent (AI skill) |
 | 2027 H1 | Testnet escrow + Trust Badge contracts (Polygon Amoy testnet); pilot design with 1 or 2 partner NPOs |
-| 2027 H2 | ZK eligibility circuit; work with one municipality to publish a 罹災証明書 Merkle root |
+| 2027 H2 | ZK eligibility circuit; work with one municipality to publish a disaster damage certificate Merkle root |
 | 2028 | Mainnet for the next major disaster; handover to the DAO |
 
 ## 11. Risks and responses
@@ -233,17 +233,17 @@ It does **not** vote on which individual victims get aid. Municipalities and NPO
 | Municipalities may not cooperate | Start with one pilot city. Fall back to NPO-signed beneficiary lists with random checks. |
 
 ## 12. Fictional demo scenario for the site
-A fictional M7.1 earthquake hits the fictional "Minami-Sora region" (南空地方) on 2027-02-14. Three fictional NPOs run campaigns:
-1. **Hidamari Relief Kitchen (ひだまり炊き出しネット):** hot meals at shelters. Trust Badge level 4, 3 past campaigns.
-2. **Sora Home Repair Team (そら住まい修繕隊):** cleanup and temporary repairs. Level 2, 1 past campaign.
-3. **New NPO "Kizuna Care Link" (きずなケアリンク):** check-ins on elderly people in temporary housing. Level 1, new. Shows the cold-start problem and the stake support fund.
+A fictional M7.1 earthquake hits the fictional "Minami-Sora region" on 2027-02-14. Three fictional NPOs run campaigns:
+1. **Hidamari Relief Kitchen:** hot meals at shelters. Trust Badge level 4, 3 past campaigns.
+2. **Sora Home Repair Team:** cleanup and temporary repairs. Level 2, 1 past campaign.
+3. **New NPO "Kizuna Care Link":** check-ins on elderly people in temporary housing. Level 1, new. Shows the cold-start problem and the stake support fund.
 
 Each campaign has 4 tranches with different statuses: released / under review / AI-flagged / locked. One tranche is AI-flagged for a duplicate invoice, then cleared by validators after the NPO uploads the corrected receipt. This is the demo highlight.
 
 ## 13. Glossary (show on the site)
-- **義援金:** donations distributed equally to victims through public committees.
-- **支援金:** donations to groups doing relief work.
-- **罹災証明書:** a municipal certificate of disaster damage.
+- **Gienkin:** donations distributed equally to victims through public committees.
+- **Shienkin:** donations to groups doing relief work.
+- **Disaster damage certificate (罹災証明書):** a municipal certificate of disaster damage.
 - **JPYC:** a yen stablecoin.
 - **SBT:** soulbound (non-transferable) token.
 - **ZK proof:** proves a statement is true without revealing the data behind it.
