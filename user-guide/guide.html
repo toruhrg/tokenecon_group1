@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tsunagu User Guide</title>
+<style>
+  /* A4 print guide. Same palette as the site: navy headings, teal for "done", amber for "flagged". */
+  :root {
+    --navy: #16324f; --teal: #1f8a84; --teal-dark: #136560; --teal-soft: #e1f0ef;
+    --amber: #e8a33d; --amber-dark: #7d4f06; --amber-soft: #fbefd9;
+    --ink: #1b2733; --muted: #536170; --line: #d6dee5; --paper: #f4f6f8;
+  }
+  @page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: -apple-system, "Helvetica Neue", "Hiragino Sans", "Noto Sans JP", sans-serif; color: var(--ink); font-size: 9.9pt; line-height: 1.5; }
+  h1, h2, h3 { color: var(--navy); line-height: 1.2; margin: 0; text-wrap: balance; }
+  h2 { font-size: 19pt; margin-bottom: 2mm; }
+  h3 { font-size: 12pt; margin: 4mm 0 1.5mm; }
+  p { margin: 0 0 2.2mm; }
+  ol, ul { margin: 0 0 2.5mm; padding-left: 5mm; }
+  li { margin-bottom: 1.2mm; }
+  strong { color: var(--navy); }
+  .ui { display: inline-block; padding: 0 1.6mm; border-radius: 1.4mm; background: var(--navy); color: #fff; font-weight: 650; font-size: 9pt; line-height: 1.6; white-space: nowrap; }
+  .ui.light { background: #fff; color: var(--navy); border: 0.35mm solid var(--navy); }
+  .mono { font-family: "SF Mono", Menlo, monospace; font-size: 9pt; }
+
+  /* Cover */
+  .cover { height: 297mm; background: var(--navy); color: #fff; padding: 26mm 22mm; display: flex; flex-direction: column; page-break-after: always; }
+  .cover .mark { width: 22mm; height: 22mm; }
+  .cover .eyebrow { margin-top: 18mm; color: #9fd6d2; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; font-size: 10pt; }
+  .cover h1 { color: #fff; font-size: 38pt; margin-top: 4mm; }
+  .cover h1 span { color: var(--amber); }
+  .cover .sub { font-size: 14pt; color: #dbe6f0; margin-top: 6mm; max-width: 140mm; }
+  .cover .shots { display: flex; gap: 6mm; margin-top: auto; align-items: flex-end; }
+  .cover .shots img { width: 52mm; border-radius: 4mm; border: 1.2mm solid #0d2236; box-shadow: 0 3mm 8mm rgb(0 0 0 / 0.35); }
+  .cover .shots img:nth-child(2) { width: 58mm; }
+  .cover .meta { margin-top: 12mm; font-size: 9.5pt; color: #b9c8d6; display: flex; justify-content: space-between; gap: 8mm; }
+  .cover .meta a { color: #fff; }
+
+  /* Sections */
+  section { page-break-before: always; }
+  section.flow { page-break-before: auto; margin-top: 9mm; }
+  .eyebrow { color: var(--teal-dark); font-weight: 700; font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1mm; }
+  .lead { color: var(--muted); font-size: 11pt; margin-bottom: 5mm; max-width: 150mm; }
+  .route { display: inline-block; font-family: "SF Mono", Menlo, monospace; font-size: 8.5pt; color: var(--muted); background: var(--paper); border: 0.3mm solid var(--line); border-radius: 1.2mm; padding: 0 1.5mm; margin-left: 2mm; vertical-align: middle; }
+
+  .row { display: grid; grid-template-columns: 1fr 56mm; gap: 8mm; align-items: start; margin-bottom: 5mm; break-inside: avoid; }
+  .row.wide { grid-template-columns: 1fr 66mm; }
+  .row.two { grid-template-columns: 1fr 46mm 46mm; gap: 5mm; }
+  .row .shot { max-height: 118mm; object-fit: cover; object-position: top; }
+  .row.wide .shot { max-height: 150mm; }
+  .row.two .shot { max-height: 84mm; }
+  .shot { width: 100%; border-radius: 3mm; border: 0.35mm solid var(--line); box-shadow: 0 0.8mm 2.5mm rgb(22 50 79 / 0.12); display: block; }
+  figure { margin: 0; break-inside: avoid; }
+  figcaption { font-size: 8pt; color: var(--muted); margin-top: 1.5mm; text-align: center; }
+
+  .steps { list-style: none; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding-left: 8.5mm; margin-bottom: 2.4mm; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0.2mm; width: 5.6mm; height: 5.6mm; border-radius: 50%; background: var(--teal-dark); color: #fff; font-weight: 700; font-size: 8.5pt; display: flex; align-items: center; justify-content: center; }
+
+  .note { border-radius: 2.5mm; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+  .note p:last-child, .note ul:last-child { margin-bottom: 0; }
+  .note.tip { background: var(--teal-soft); border: 0.3mm solid rgb(31 138 132 / 0.4); }
+  .note.warn { background: var(--amber-soft); border: 0.3mm solid rgb(125 79 6 / 0.35); }
+  .note .t { font-weight: 700; color: var(--navy); margin-bottom: 1mm; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9.2pt; margin: 2mm 0 4mm; }
+  th { text-align: left; color: var(--muted); font-weight: 650; font-size: 8.3pt; border-bottom: 0.4mm solid var(--line); padding: 1.6mm 2mm; }
+  td { border-bottom: 0.25mm solid var(--line); padding: 1.8mm 2mm; vertical-align: top; }
+  td:first-child { font-weight: 650; color: var(--navy); white-space: nowrap; }
+
+  .tour { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3mm 6mm; counter-reset: t; list-style: none; padding: 0; }
+  .tour li { counter-increment: t; border: 0.3mm solid var(--line); border-radius: 2.5mm; padding: 2.6mm 3mm 2.6mm 11mm; position: relative; margin: 0; break-inside: avoid; }
+  .tour li::before { content: counter(t); position: absolute; left: 3mm; top: 2.5mm; font-weight: 800; color: var(--teal-dark); font-size: 13pt; }
+  .tour li b { color: var(--navy); display: block; }
+  .tour li span { color: var(--muted); font-size: 9pt; }
+  .tour .time { float: right; font-size: 8pt; color: var(--muted); font-weight: 600; }
+
+  .legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin: 2mm 0 4mm; }
+  .chip { border-radius: 10mm; padding: 0.6mm 2.4mm; font-weight: 650; font-size: 8.8pt; display: inline-block; border: 0.3mm solid; }
+  .legend div { font-size: 8.6pt; color: var(--muted); }
+  .legend .chip { margin-bottom: 1mm; }
+  .c-rel { background: var(--teal-soft); color: var(--teal-dark); border-color: rgb(31 138 132 / 0.4); }
+  .c-rev { background: #e3edf8; color: #2a65ab; border-color: rgb(42 101 171 / 0.4); }
+  .c-flag { background: var(--amber-soft); color: var(--amber-dark); border-color: rgb(125 79 6 / 0.4); }
+  .c-lock { background: #e9edf0; color: #5d6a78; border-color: rgb(93 106 120 / 0.3); }
+
+  .toc { columns: 2; column-gap: 10mm; list-style: none; padding: 0; margin-top: 4mm; }
+  .toc li { break-inside: avoid; display: flex; gap: 2mm; border-bottom: 0.25mm dotted var(--line); padding: 1.4mm 0; margin: 0; }
+  .toc li b { color: var(--teal-dark); min-width: 6mm; }
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<div class="cover">
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M9 16a5 5 0 0 1 9-3l-4 6a5 5 0 1 0 9-3" fill="none" stroke="#16324f" stroke-width="3" stroke-linecap="round"/></svg>
+  <div class="eyebrow">User guide · first-time visitors</div>
+  <h1>How to use the <span>Tsunagu</span> demo site</h1>
+  <p class="sub">A step-by-step walk through the mock website for fast and verifiable disaster-relief donations in Japan. Read it in 10 minutes, then try every demo on your phone.</p>
+  <div class="shots">
+    <img src="img/home.png" alt="">
+    <img src="img/detail-flagged.png" alt="">
+    <img src="img/donate-receipt.png" alt="">
+  </div>
+  <div class="meta">
+    <div>Group 1 · Token Economy Theories and Applications B<br>Keio University · December 2026</div>
+    <div style="text-align:right">Open the site:<br><a href="https://toruhrg.github.io/tokenecon_group1/">toruhrg.github.io/tokenecon_group1</a></div>
+  </div>
+</div>
+
+<!-- Contents and basics -->
+<section style="page-break-before:auto">
+  <div class="eyebrow">Start here</div>
+  <h2>What this site is</h2>
+  <p class="lead">Tsunagu is a classroom prototype. It shows how a token economy could let people give to disaster-relief NPOs quickly, while still checking that the money is spent properly.</p>
+
+  <div class="note warn">
+    <div class="t">Nothing here is real money</div>
+    <p>Every campaign, NPO, town, wallet and transaction is fictional and runs only inside your browser. Nothing is sent to a blockchain, a bank or a server. You can press any button without worrying. Fictional data is marked with an amber <span class="chip c-flag" style="font-size:8pt">Demo data</span> label. Real statistics always show a grey <strong>Source</strong> link you can tap.</p>
+  </div>
+
+  <h3>Contents</h3>
+  <ol class="toc">
+    <li><b>1</b>Getting around the site</li>
+    <li><b>2</b>A 10-minute tour</li>
+    <li><b>3</b>Home</li>
+    <li><b>4</b>Problem and the trust game</li>
+    <li><b>5</b>Compare</li>
+    <li><b>6</b>How it works</li>
+    <li><b>7</b>Campaigns and campaign detail</li>
+    <li><b>8</b>Make a demo donation</li>
+    <li><b>9</b>Verify: Merkle proof and AI audit</li>
+    <li><b>10</b>Token and the valuation calculator</li>
+    <li><b>11</b>Governance</li>
+    <li><b>12</b>NPO dashboard</li>
+    <li><b>13</b>Roadmap, About and the QR code</li>
+    <li><b>14</b>Resetting, troubleshooting and terms</li>
+  </ol>
+
+  <h3>How to open it</h3>
+  <ul>
+    <li><strong>On a phone:</strong> scan the QR code shown during the presentation, or type <span class="mono">toruhrg.github.io/tokenecon_group1</span> into your browser.</li>
+    <li><strong>On a computer:</strong> open the same address. The layout widens, and the menu appears across the top instead of behind a button.</li>
+    <li>No app, wallet, account or sign-in is needed. Any modern browser works.</li>
+  </ul>
+</section>
+
+<!-- 1 Getting around -->
+<section>
+  <div class="eyebrow">Section 1</div>
+  <h2>Getting around the site</h2>
+  <p class="lead">Four controls are on every page. Once you know them, you can find anything.</p>
+
+  <div class="row">
+    <div>
+      <h3>The header</h3>
+      <ul>
+        <li><strong>Tsunagu logo:</strong> tap it to go back to the Home page.</li>
+        <li><strong>Language switch:</strong> tap <span class="ui">EN</span> for English or <span class="ui light">日本語</span> for Japanese. Every page changes, and your choice is remembered next time you visit.</li>
+        <li><strong>Menu button</strong> (three lines, phones only): opens a list of all 13 pages. Tap a page name to go there, or tap the X to close the list.</li>
+      </ul>
+      <p>On a computer, the main pages sit in the header. The rest are under <span class="ui light">More ▾</span>: Compare, Verify, NPO dashboard, Roadmap and About.</p>
+    </div>
+    <figure><img class="shot" src="img/menu.png" alt="The open menu on a phone"><figcaption>The menu, opened on a phone</figcaption></figure>
+  </div>
+
+  <div class="row">
+    <div>
+      <h3>The "Next" button</h3>
+      <p>At the bottom of most pages, a green <span class="ui" style="background:var(--teal-dark)">Next: … →</span> button takes you to the following page in the presentation order. If you only ever press Next, you will see the whole story in the right order.</p>
+      <h3>The footer</h3>
+      <ul>
+        <li>A short disclaimer reminds you that everything is fictional.</li>
+        <li><span class="ui light" style="border-color:#e9edf0;background:#e9edf0">Reset demo</span> puts every campaign, stake and badge back to how it started. Use it after you have tried the demos, or if something looks wrong.</li>
+        <li><strong>Sources and glossary</strong> jumps to the About page, which lists every source and explains every term.</li>
+      </ul>
+    </div>
+    <figure><img class="shot" src="img/footer.png" alt="The Next button and footer"><figcaption>Next button, disclaimer and Reset demo</figcaption></figure>
+  </div>
+
+  <div class="note tip">
+    <div class="t">Your changes are saved in your browser</div>
+    <p>If you donate or clear a flagged tranche, the site remembers it on that device until you press Reset demo. Nobody else sees your changes.</p>
+  </div>
+</section>
+
+<!-- 2 Tour -->
+<section>
+  <div class="eyebrow">Section 2</div>
+  <h2>A 10-minute tour</h2>
+  <p class="lead">Short on time? Follow these eight stops. They are the same order as the Next buttons, and they cover the most interactive parts of the site.</p>
+  <ol class="tour">
+    <li><span class="time">1 min</span><b>Home</b><span>Read the three key facts and the four-step summary.</span></li>
+    <li><span class="time">2 min</span><b>Problem</b><span>Press the three trust-game presets: No tools, Ledger only, Tsunagu.</span></li>
+    <li><span class="time">1 min</span><b>Compare</b><span>Tap a few marks in the table to read why each system gets ✓, △ or ✗.</span></li>
+    <li><span class="time">1 min</span><b>How it works</b><span>Skim the eight steps a donation goes through.</span></li>
+    <li><span class="time">2 min</span><b>Campaign detail (Hidamari)</b><span>Find Tranche 3 and press Run validator review.</span></li>
+    <li><span class="time">1 min</span><b>Donate</b><span>Give a pretend ¥5,000 and collect your receipt badge.</span></li>
+    <li><span class="time">1 min</span><b>Verify</b><span>Break a Merkle proof on purpose, then run the AI audit.</span></li>
+    <li><span class="time">1 min</span><b>Token</b><span>Press Professor's example and check the total is ¥41.7bn.</span></li>
+  </ol>
+  <p style="margin-top:4mm">After the tour, Governance, Roadmap, the NPO dashboard and About are worth a look too. Each has its own section later in this guide.</p>
+
+  <h3>What the coloured labels mean</h3>
+  <p>The same four labels are used for tranches (the parts a donation is split into) all over the site. Each one has an icon and a word, so you never need to rely on colour alone.</p>
+  <div class="legend">
+    <div><span class="chip c-rel">✓ Released</span><br>Checked and paid out to the NPO.</div>
+    <div><span class="chip c-rev">◷ Under review</span><br>Claimed by the NPO and waiting for validators.</div>
+    <div><span class="chip c-flag">⚑ AI-flagged</span><br>The AI audit found a problem. Validators must look closely.</div>
+    <div><span class="chip c-lock">🔒 Locked</span><br>Not yet claimed. The money stays in escrow.</div>
+  </div>
+  <table>
+    <tr><th>Other signs</th><th>Meaning</th></tr>
+    <tr><td>Shields ⛊⛊⛊⛊⛉</td><td>An NPO's Trust Badge level, from 1 to 5. Filled shields show the level. Badges cannot be bought or sold.</td></tr>
+    <tr><td>✓ ✓ ·</td><td>Validator votes on a tranche: ✓ approved, ✗ rejected, · not voted yet. Two of three approvals are needed.</td></tr>
+    <tr><td>0x4737e412…1a7362</td><td>A hash or fake wallet address, shortened. These are real SHA-256 hashes calculated in your browser.</td></tr>
+  </table>
+</section>
+
+<!-- 3 Home -->
+<section>
+  <div class="eyebrow">Section 3 · Home</div>
+  <h2>Home <span class="route">#/</span></h2>
+  <p class="lead">The starting point. It explains the problem in one line and gives you two ways in.</p>
+  <div class="row">
+    <div>
+      <ul>
+        <li><strong>The headline</strong> sums up the goal: disaster relief that is fast <em>and</em> verifiable.</li>
+        <li><strong>Two buttons:</strong> <span class="ui light">See the problem</span> starts the full story. <span class="ui" style="background:var(--amber);color:var(--navy)">Try a demo donation →</span> jumps straight to the donation demo.</li>
+        <li><strong>Three fact cards</strong> show real statistics about donations in Japan. Each card has a Source link underneath.</li>
+        <li><strong>"How it works in four steps"</strong> previews the mechanism: Escrow, AI and validator checks, ZK proof and Trust Badge. Tap <strong>See all eight steps</strong> for the full version.</li>
+      </ul>
+      <div class="note tip"><div class="t">Prefer Japanese?</div><p>Tap <span class="ui light">日本語</span> in the header. The whole site, including the demo data, switches to Japanese.</p></div>
+    </div>
+    <figure><img class="shot" src="img/home.png" alt="Home page"><figcaption>Home page on a phone</figcaption></figure>
+  </div>
+  <div class="row two">
+    <div>
+      <h3>The four-step strip</h3>
+      <p>Each card is numbered 1 to 4 and has an icon. These four ideas come back on almost every page, so it is worth reading them once.</p>
+    </div>
+    <figure><img class="shot" src="img/home-strip.png" alt="Four-step strip"><figcaption>How it works in four steps</figcaption></figure>
+    <figure><img class="shot" src="img/home-ja.png" alt="Home in Japanese"><figcaption>The same page in Japanese</figcaption></figure>
+  </div>
+</section>
+
+<!-- 4 Problem -->
+<section>
+  <div class="eyebrow">Section 4 · Problem</div>
+  <h2>Problem and the trust game <span class="route">#/problem</span></h2>
+  <p class="lead">Why donors hold back, explained with a simple game you can play.</p>
+  <p>The page has four parts: a comparison of the two donation channels (Gienkin and Shienkin), a short explanation of the market failure, the <strong>trust game</strong>, and a list of real facts with sources.</p>
+
+  <div class="row wide">
+    <div>
+      <h3>Playing the trust game</h3>
+      <p>A donor decides whether to give ¥100. Then the NPO decides whether to deliver the aid or divert the money. The site works out what each side will do.</p>
+      <ol class="steps">
+        <li>Press <span class="ui light">No tools</span>. With no way to catch cheating, the NPO's best reply is <strong>Divert</strong>, so the donor's best reply is <strong>Don't give</strong>. The box turns red.</li>
+        <li>Press <span class="ui light">Ledger only</span>. Making flows visible is not enough on its own: it is still Divert.</li>
+        <li>Press <span class="ui light">Tsunagu</span>. With 4 tranches and a stake of 45, the box turns green: <strong>Deliver</strong> and <strong>Give</strong>.</li>
+        <li>Now move the sliders yourself. <strong>p</strong> is the chance cheating is caught, <strong>S</strong> is the NPO's stake, <strong>R</strong> is the reputation it would lose, and the tranche buttons change <strong>T</strong>, the amount at risk each time.</li>
+      </ol>
+      <p>The coloured box shows the rule <span class="mono">p × (S + R) ≥ 0.9 × T</span> with your numbers filled in, and the stake you would need. The payoff table below it highlights the outcome that actually happens, marked <strong>Equilibrium</strong>.</p>
+    </div>
+    <figure><img class="shot" src="img/game-notools.png" alt="Trust game with No tools"><figcaption>"No tools": the NPO diverts</figcaption></figure>
+  </div>
+  <div class="row two">
+    <div>
+      <div class="note tip"><div class="t">The key idea</div><p>Splitting money into tranches makes T smaller, and a stake makes cheating cost more. Together they flip the outcome at a stake a small NPO can afford.</p></div>
+      <p>Scroll down to <strong>The facts</strong> to see every real statistic used on the site, each with a link to where it came from.</p>
+    </div>
+    <figure style="grid-column: span 2"><img class="shot" src="img/game-tsunagu.png" alt="Trust game with Tsunagu preset" style="width:70%;margin:0 auto"><figcaption>"Tsunagu": the NPO delivers and the donor gives</figcaption></figure>
+  </div>
+</section>
+
+<!-- 5 Compare + 6 How -->
+<section class="flow">
+  <div class="eyebrow">Section 5 · Compare</div>
+  <h2>Compare <span class="route">#/compare</span></h2>
+  <p class="lead">How Tsunagu differs from systems that already exist.</p>
+  <div class="row">
+    <div>
+      <p>The table compares Gitcoin, Alice, WFP Building Blocks and the current Japanese channels with Tsunagu on six questions, such as "Is it fast?" and "Is there a cost to cheating?".</p>
+      <ol class="steps">
+        <li>On a phone, swipe the table sideways to see all six columns. The system names stay fixed on the left.</li>
+        <li>Tap any <strong>✓</strong> (yes), <strong>△</strong> (partly) or <strong>✗</strong> (no). The box under the table explains that mark.</li>
+        <li>Scroll down for a short description of each system and the <strong>four things still unsolved</strong> that Tsunagu is designed to fix.</li>
+      </ol>
+      <p style="color:var(--muted);font-size:9pt">The marks are the group's own assessment. Tsunagu is a design, not a working product.</p>
+    </div>
+    <figure><img class="shot" src="img/compare.png" alt="Comparison table"><figcaption>Tap a mark to read the reason</figcaption></figure>
+  </div>
+
+</section>
+<section>
+    <div class="eyebrow">Section 6 · How it works</div>
+    <h2>How it works <span class="route">#/how-it-works</span></h2>
+    <div class="row">
+      <div>
+        <p>A vertical timeline of the <strong>eight steps</strong> a donation goes through, from NPO onboarding to the Trust Badge update. For each step you can see:</p>
+        <ul>
+          <li>a plain-English explanation,</li>
+          <li><strong>Who acts</strong>: Donor, NPO, AI agent, Validator, City or Contract,</li>
+          <li><strong>Calls</strong>: the smart-contract function it would use.</li>
+        </ul>
+        <p>Below the timeline, the <strong>Architecture</strong> box lists the technology layers. Tap <strong>Contract interfaces</strong> to open the full list of functions. Nothing is actually deployed.</p>
+      </div>
+      <figure><img class="shot" src="img/how.png" alt="How it works page"><figcaption>The eight-step flow</figcaption></figure>
+    </div>
+</section>
+
+<!-- 7 Campaigns -->
+<section>
+  <div class="eyebrow">Section 7 · Campaigns</div>
+  <h2>Campaigns and campaign detail <span class="route">#/campaigns</span></h2>
+  <p class="lead">Three fictional NPOs raise money after a fictional M7.1 earthquake in the "Minami-Sora region".</p>
+  <div class="row">
+    <div>
+      <h3>The campaign list</h3>
+      <ul>
+        <li>Use the filter buttons <span class="ui">All</span> <span class="ui light">Food</span> <span class="ui light">Housing</span> <span class="ui light">Elderly care</span> to narrow the list.</li>
+        <li>Each card shows the NPO, its Trust Badge level, how much has been raised against the goal, how many tranches have been released, and the NPO's stake in TSG tokens.</li>
+        <li>Press <span class="ui" style="background:var(--teal-dark)">View campaign →</span> to open the detail page.</li>
+      </ul>
+      <p>The three campaigns are designed to show different situations:</p>
+      <table>
+        <tr><th>NPO</th><th>What it shows</th></tr>
+        <tr><td>Hidamari Relief Kitchen</td><td>An experienced NPO (level 4) with a flagged tranche. <strong>Best for the demo.</strong></td></tr>
+        <tr><td>Sora Home Repair Team</td><td>A tranche under review by validators.</td></tr>
+        <tr><td>Kizuna Care Link</td><td>A brand-new NPO (level 1) that has not posted its full stake, so its tranches are locked.</td></tr>
+      </table>
+    </div>
+    <figure><img class="shot" src="img/campaigns.png" alt="Campaign list"><figcaption>Campaign cards with filters</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Section 7 · Campaign detail</div>
+  <h2>Clearing a flagged tranche <span class="route">#/campaigns/hidamari</span></h2>
+  <p class="lead">This is the main demo. It shows how a problem is caught and fixed before any money moves.</p>
+  <div class="row">
+    <div>
+      <p>The top card shows the NPO, its badge, and four numbers: money <strong>in escrow</strong>, money <strong>released so far</strong>, the NPO's <strong>stake</strong>, and its <strong>badge score</strong> out of 100.</p>
+      <p>Below it, the <strong>tranche timeline</strong> shows all four tranches. Each released or claimed tranche lists its evidence hash, AI risk score, validator votes and ZK check.</p>
+      <h3>Try it</h3>
+      <ol class="steps">
+        <li>Scroll to <strong>Tranche 3</strong>. It has an amber <span class="chip c-flag" style="font-size:8pt">⚑ AI-flagged</span> label because the AI audit found a duplicate invoice (#A-1042).</li>
+        <li>Press <span class="ui" style="background:var(--teal-dark)">Run validator review</span>.</li>
+        <li>Watch three randomly chosen validators appear and approve one by one. This takes about three seconds.</li>
+        <li>The tranche turns <span class="chip c-rel" style="font-size:8pt">✓ Released</span>, the ZK check shows Verified, and the badge score at the top goes up by 5.</li>
+      </ol>
+    </div>
+    <figure><img class="shot" src="img/detail-flagged.png" alt="Flagged tranche"><figcaption>Before: Tranche 3 is AI-flagged</figcaption></figure>
+  </div>
+  <div class="row two">
+    <div>
+      <h3>Further down the page</h3>
+      <ul>
+        <li><strong>Where the money is:</strong> donors → escrow → NPO → vendors, beneficiaries and a capped admin share.</li>
+        <li><strong>Transaction log:</strong> every donation, stake, release and badge update, newest first. Swipe sideways to see the hash column. The new release you just triggered appears at the top.</li>
+        <li><span class="ui" style="background:var(--teal-dark)">♡ Donate to this campaign</span> opens the donation demo.</li>
+      </ul>
+    </div>
+    <figure><img class="shot" src="img/detail-reviewing.png" alt="Validators reviewing"><figcaption>During: votes arrive</figcaption></figure>
+    <figure><img class="shot" src="img/detail-released.png" alt="Tranche released"><figcaption>After: released</figcaption></figure>
+  </div>
+</section>
+
+<!-- 8 Donate -->
+<section>
+  <div class="eyebrow">Section 8 · Donate</div>
+  <h2>Make a demo donation <span class="route">#/donate/hidamari</span></h2>
+  <p class="lead">Four short steps. No real money moves and no personal details are asked for.</p>
+  <div class="row">
+    <div>
+      <ol class="steps">
+        <li><strong>Choose an amount.</strong> Tap ¥1,000, ¥5,000 or ¥10,000, or type your own amount between ¥100 and ¥1,000,000.</li>
+        <li><strong>Choose how to pay.</strong> "Yen (bank or card)" is converted to JPYC for you, so no wallet is needed. "JPYC wallet" pays in JPYC directly. Both are simulated.</li>
+        <li><strong>Create or connect a wallet.</strong> Tap the button and a fake address appears. It is made from a random number hashed with SHA-256, so it is different every time.</li>
+        <li><strong>Confirm.</strong> Press <span class="ui" style="background:var(--teal-dark)">Confirm donation</span>. A short animation shows your money moving from yen to JPYC to the escrow contract.</li>
+      </ol>
+      <div class="note tip"><div class="t">Why JPYC?</div><p>JPYC is a yen stablecoin (1 JPYC = ¥1). Donors never hold the TSG token, so token price swings never change the value of a gift.</p></div>
+    </div>
+    <figure><img class="shot" src="img/donate-form.png" alt="Donation form"><figcaption>Steps 1 and 2</figcaption></figure>
+  </div>
+  <div class="row two">
+    <div>
+      <h3>Your receipt</h3>
+      <p>When it finishes you see your transaction hash, the escrow contract address and a <strong>non-transferable receipt badge</strong>.</p>
+      <p>Press <span class="ui" style="background:var(--teal-dark)">Track my donation →</span> to return to the campaign. A green box at the top confirms your donation is in escrow, the raised amount has gone up, and your donation is the newest line in the transaction log.</p>
+    </div>
+    <figure><img class="shot" src="img/donate-confirm.png" alt="Confirm step"><figcaption>Step 4: confirm</figcaption></figure>
+    <figure><img class="shot" src="img/donate-receipt.png" alt="Receipt"><figcaption>The receipt</figcaption></figure>
+  </div>
+</section>
+
+<!-- 9 Verify -->
+<section>
+  <div class="eyebrow">Section 9 · Verify</div>
+  <h2>Verify it yourself <span class="route">#/verify</span></h2>
+  <p class="lead">Two demos that show how checks work without trusting anyone's word.</p>
+  <div class="row">
+    <div>
+      <h3>Part 1: the Merkle proof</h3>
+      <p>The city has a private list of disaster damage certificates. It publishes only one hash, the <strong>Merkle root</strong>. An NPO can then prove a payout went to someone on the list without showing the list.</p>
+      <ol class="steps">
+        <li><strong>Step 1</strong> shows the tree. On a phone, swipe it sideways. Green boxes are the path from your certificate to the root, amber boxes are the hashes used as proof, and the dark bar is the root.</li>
+        <li><strong>Step 2:</strong> pick a certificate from the drop-down. The proof updates.</li>
+        <li><strong>Step 3:</strong> press <span class="ui light">Change one character</span>. The box turns red: <em>Verification failed</em>. Press <span class="ui light" style="border-color:#e9edf0;background:#e9edf0">Restore</span> and it turns green again. You can also type in the box yourself.</li>
+      </ol>
+    </div>
+    <figure><img class="shot" src="img/merkle-fail.png" alt="Merkle proof failing after tampering"><figcaption>One changed character breaks the proof</figcaption></figure>
+  </div>
+  <div class="row">
+    <div>
+      <h3>Part 2: the AI audit agent</h3>
+      <p>This is the first check on every claim an NPO makes. It looks for wrong totals, duplicate invoices, unknown vendors, payouts to staff and dates outside the allowed period.</p>
+      <ol class="steps">
+        <li>Choose some evidence from the drop-down. There are three examples: the original Hidamari claim, its corrected version, and a deliberately bad test case.</li>
+        <li>Press <span class="ui">Run AI audit</span>.</li>
+        <li>Read the <strong>risk score</strong> (0 to 100), the level (Low, Medium or High), each problem found and the recommendation.</li>
+      </ol>
+      <p style="color:var(--muted);font-size:9pt">In this prototype the checks are simple rules running in your browser. In the final version an AI agent skill will do this work.</p>
+    </div>
+    <figure><img class="shot" src="img/audit.png" alt="AI audit result"><figcaption>Audit of the original Hidamari claim</figcaption></figure>
+  </div>
+</section>
+
+<!-- 10 Token -->
+<section>
+  <div class="eyebrow">Section 10 · Token</div>
+  <h2>Token design and valuation <span class="route">#/token</span></h2>
+  <p class="lead">What the three assets do, how the TSG token is shared out, and what it might be worth.</p>
+  <ul>
+    <li><strong>Three asset cards:</strong> JPYC (what donors give), TSG (what NPOs and validators stake) and the Trust Badge (reputation that cannot be traded).</li>
+    <li><strong>TSG allocation:</strong> a ring chart and list showing how the fixed 100,000,000 tokens are split.</li>
+  </ul>
+  <div class="row">
+    <div>
+      <h3>Using the valuation calculator</h3>
+      <ol class="steps">
+        <li>Choose a scenario: <span class="ui light">Low</span> <span class="ui">Base</span> <span class="ui light">High</span> or <span class="ui light">Quiet year</span>.</li>
+        <li>Or change any input box yourself, such as D (yearly disaster donations), s (Tsunagu's share), V (velocity) or r (discount rate). The results update as you type.</li>
+        <li>Each result line shows the formula with your numbers filled in, so you can follow every step. The two shaded lines at the bottom are the totals.</li>
+        <li>Press <span class="ui light">Professor's example</span> to load the lecture's example. The total should read <strong>¥41.7bn</strong>, which shows the calculator matches the course method.</li>
+      </ol>
+      <p>Under the calculator you will find the reasoning behind the base-case inputs (with sources) and the <strong>causal loops</strong>, which show how trust, donations and the token price feed back into each other.</p>
+    </div>
+    <figure><img class="shot" src="img/calc-prof.png" alt="Calculator with professor's example"><figcaption>Professor's example: ¥41.7bn</figcaption></figure>
+  </div>
+</section>
+
+<!-- 11 Governance + 12 NPO -->
+<section>
+  <div class="eyebrow">Section 11 · Governance</div>
+  <h2>DAO governance <span class="route">#/governance</span></h2>
+  <div class="row two">
+    <div>
+      <p>Four cards explain what the community votes on, how votes work, who checks the details, and how decisions stay quick. A list explains why members can be trusted.</p>
+      <p><strong>Mock proposals</strong> show the three voting methods. For the first one, the amber bar is the veto so far, and the red line marks the 20% needed to block it.</p>
+      <h3>Try voting rules</h3>
+      <p>Nine voters rank candidates A, B and C. Tap <span class="ui light">Majority</span>, <span class="ui light">Borda count</span> and <span class="ui light">Runoff</span> in turn. The winner changes each time: A, then C, then B. This is why the group chose approval voting for electing validators.</p>
+    </div>
+    <figure><img class="shot" src="img/gov-proposals.png" alt="Mock proposals"><figcaption>Mock proposals</figcaption></figure>
+    <figure><img class="shot" src="img/gov-voting.png" alt="Voting rules widget"><figcaption>Borda count picks C</figcaption></figure>
+  </div>
+
+  <section class="flow">
+    <div class="eyebrow">Section 12 · NPO dashboard</div>
+    <h2>See it as an NPO <span class="route">#/npo</span></h2>
+    <div class="row two">
+      <div>
+        <p>Use the <strong>View as NPO</strong> drop-down to pick an NPO. It starts on Kizuna Care Link, the new NPO.</p>
+        <ol class="steps">
+          <li><strong>Post a stake:</strong> move the p slider to see how the required stake changes, then use the amount slider and <span class="ui">Post stake</span>.</li>
+          <li><strong>Stake support fund:</strong> a new NPO can borrow part of its stake. Press <span class="ui light">Apply to the support fund</span>.</li>
+          <li><strong>Claim a milestone:</strong> once the stake is complete, type a file name and notes. The evidence hash appears as you type. Press <span class="ui">Claim milestone</span>.</li>
+          <li>Follow <strong>Go to the validator review</strong> to approve your claim on the campaign page, and watch the Trust Badge progress bar move.</li>
+        </ol>
+      </div>
+      <figure><img class="shot" src="img/npo.png" alt="NPO dashboard"><figcaption>Kizuna Care Link's dashboard</figcaption></figure>
+      <figure><img class="shot" src="img/npo-stake.png" alt="Posting a stake"><figcaption>Posting a stake</figcaption></figure>
+    </div>
+  </section>
+</section>
+
+<!-- 13 Roadmap + About -->
+<section>
+  <div class="eyebrow">Section 13 · Roadmap and About</div>
+  <h2>Roadmap, About and the QR code</h2>
+  <div class="row two">
+    <div>
+      <h3>Roadmap and risks <span class="route">#/roadmap</span></h3>
+      <p>A timeline from this mock website (December 2026, marked <strong>We are here</strong>) to a planned launch in 2028. Below it, each known risk is listed with the group's response and which team role owns it.</p>
+      <h3>About <span class="route">#/about</span></h3>
+      <ul>
+        <li><strong>QR code:</strong> a large code that opens the site. Press <span class="ui">Show QR full screen</span> to show it on a projector. Press Close or the Esc key to exit.</li>
+        <li><strong>Team</strong> and course details.</li>
+        <li><strong>Glossary:</strong> short definitions of every term used on the site.</li>
+        <li><strong>Sources:</strong> a numbered list of all 16 sources. Each one opens in a new tab.</li>
+      </ul>
+    </div>
+    <figure><img class="shot" src="img/roadmap.png" alt="Roadmap page"><figcaption>Roadmap timeline</figcaption></figure>
+    <figure><img class="shot" src="img/about-qr.png" alt="QR code on the About page"><figcaption>QR code on the About page</figcaption></figure>
+  </div>
+</section>
+
+<!-- 14 Troubleshooting + glossary + map -->
+<section>
+  <div class="eyebrow">Section 14 · Help</div>
+  <h2>Resetting, troubleshooting and terms</h2>
+
+  <h3>Common questions</h3>
+  <table>
+    <tr><th style="width:52mm">If…</th><th>Then…</th></tr>
+    <tr><td>Tranche 3 is already Released</td><td>You (or someone on this device) already ran the review. Press <strong>Reset demo</strong> in the footer to bring the flag back.</td></tr>
+    <tr><td>The Run validator review button is missing</td><td>The button only appears on tranches that are AI-flagged or under review. Reset the demo, or claim a milestone on the NPO dashboard first.</td></tr>
+    <tr><td>Kizuna's tranches stay locked</td><td>That is on purpose: its stake is incomplete. Post a stake or apply to the support fund on the NPO dashboard.</td></tr>
+    <tr><td>Confirm donation is greyed out</td><td>Finish step 3 (create or connect a wallet) and check the amount is between ¥100 and ¥1,000,000.</td></tr>
+    <tr><td>A table is cut off on my phone</td><td>Swipe the table sideways. Wide tables and the Merkle tree scroll on their own.</td></tr>
+    <tr><td>The site is in the wrong language</td><td>Tap EN or 日本語 in the header. The choice is remembered.</td></tr>
+    <tr><td>I want to share a page</td><td>Copy the address bar. Every page has its own link, for example <span class="mono">…/tokenecon_group1/#/verify</span>.</td></tr>
+    <tr><td>Do I need a crypto wallet?</td><td>No. Wallets, payments and tokens are all simulated. Nothing leaves your browser.</td></tr>
+  </table>
+
+  <h3>Key terms</h3>
+  <table>
+    <tr><td>Gienkin (義援金)</td><td>Donations shared equally among victims through public committees. Trusted but slow.</td></tr>
+    <tr><td>Shienkin (支援金)</td><td>Donations to groups doing relief work. Fast but hard to verify.</td></tr>
+    <tr><td>Escrow</td><td>Money held by a smart contract until conditions are met.</td></tr>
+    <tr><td>Tranche</td><td>One part of the money, released only after its milestone is checked.</td></tr>
+    <tr><td>Stake</td><td>Tokens an NPO or validator locks up. They are taken away ("slashed") if cheating is proven.</td></tr>
+    <tr><td>Trust Badge (SBT)</td><td>A soulbound token showing an NPO's reputation, level 1 to 5. It cannot be bought, sold or transferred.</td></tr>
+    <tr><td>Validator</td><td>A staked reviewer, such as an accountant, who approves or rejects a claim.</td></tr>
+    <tr><td>ZK proof / Merkle root</td><td>A way to prove something is on a list without showing the list. The root is one hash that sums up the list.</td></tr>
+    <tr><td>JPYC / TSG</td><td>JPYC is a yen stablecoin that donors give. TSG is Tsunagu's own token for stakes, fees and votes.</td></tr>
+  </table>
+  <p style="color:var(--muted);font-size:9pt">The full glossary is on the About page.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Quick reference</div>
+  <h2>Site map</h2>
+  <p class="lead">Every page, its address and the one thing to try there. Add these endings to <span class="mono">toruhrg.github.io/tokenecon_group1/</span>.</p>
+  <table>
+    <tr><th>Page</th><th>Address</th><th>Try this</th></tr>
+    <tr><td>Home</td><td class="mono">#/</td><td>Read the three fact cards.</td></tr>
+    <tr><td>Problem</td><td class="mono">#/problem</td><td>Press the three trust-game presets.</td></tr>
+    <tr><td>Compare</td><td class="mono">#/compare</td><td>Tap a ✓, △ or ✗ to see why.</td></tr>
+    <tr><td>How it works</td><td class="mono">#/how-it-works</td><td>Open "Contract interfaces".</td></tr>
+    <tr><td>Campaigns</td><td class="mono">#/campaigns</td><td>Filter by Elderly care.</td></tr>
+    <tr><td>Campaign detail</td><td class="mono">#/campaigns/hidamari</td><td>Run validator review on Tranche 3.</td></tr>
+    <tr><td>Donate</td><td class="mono">#/donate/hidamari</td><td>Give a pretend ¥5,000.</td></tr>
+    <tr><td>Verify</td><td class="mono">#/verify</td><td>Change one character, then run the AI audit.</td></tr>
+    <tr><td>Token</td><td class="mono">#/token</td><td>Load the professor's example (¥41.7bn).</td></tr>
+    <tr><td>Governance</td><td class="mono">#/governance</td><td>Compare Majority, Borda and Runoff.</td></tr>
+    <tr><td>NPO dashboard</td><td class="mono">#/npo</td><td>Complete Kizuna's stake and claim a milestone.</td></tr>
+    <tr><td>Roadmap and risks</td><td class="mono">#/roadmap</td><td>Find "We are here".</td></tr>
+    <tr><td>About and QR</td><td class="mono">#/about</td><td>Show the QR code full screen.</td></tr>
+  </table>
+  <div class="note warn" style="margin-top:6mm">
+    <div class="t">Remember</div>
+    <p>This is a classroom prototype for a Keio University course. All campaigns, organisations, wallets and transactions are fictional. No real money is handled.</p>
+  </div>
+</section>
+
+</body>
+</html>
