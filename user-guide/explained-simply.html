@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tsunagu, Explained Simply</title>
+<style>
+  :root {
+    --navy: #16324f; --teal: #1f8a84; --teal-dark: #136560; --teal-soft: #e1f0ef;
+    --amber: #e8a33d; --amber-dark: #7d4f06; --amber-soft: #fbefd9;
+    --ink: #1b2733; --muted: #536170; --line: #d6dee5; --paper: #f4f6f8;
+  }
+  @page { size: A4; margin: 15mm 16mm 16mm 16mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: -apple-system, "Helvetica Neue", "Hiragino Sans", sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.5; }
+  h1, h2, h3 { color: var(--navy); line-height: 1.2; margin: 0; text-wrap: balance; }
+  h2 { font-size: 17pt; margin: 0 0 2.5mm; }
+  h3 { font-size: 11.5pt; margin: 0 0 1mm; }
+  p { margin: 0 0 2.5mm; }
+  strong { color: var(--navy); }
+  section { margin-bottom: 7mm; }
+  .break { page-break-before: always; }
+  .eyebrow { color: var(--teal-dark); font-weight: 700; font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1mm; }
+
+  .hero { background: var(--navy); color: #fff; border-radius: 4mm; padding: 9mm 10mm; margin-bottom: 6mm; display: flex; gap: 7mm; align-items: center; }
+  .hero svg { width: 18mm; height: 18mm; flex: none; }
+  .hero h1 { color: #fff; font-size: 26pt; }
+  .hero h1 span { color: var(--amber); }
+  .hero p { color: #dbe6f0; margin: 2mm 0 0; font-size: 11pt; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .box { border-radius: 3mm; padding: 4mm 5mm; break-inside: avoid; }
+  .box p:last-child { margin-bottom: 0; }
+  .box.problem { background: var(--amber-soft); border: 0.3mm solid rgb(125 79 6 / 0.3); }
+  .box.idea { background: var(--teal-soft); border: 0.3mm solid rgb(31 138 132 / 0.35); }
+  .box.plain { background: var(--paper); border: 0.3mm solid var(--line); }
+
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5mm; margin: 3mm 0 0; counter-reset: f; }
+  .flow div { border: 0.3mm solid var(--line); border-radius: 2.5mm; padding: 3mm; font-size: 9.2pt; position: relative; background: #fff; counter-increment: f; }
+  .flow div::before { content: counter(f); display: flex; align-items: center; justify-content: center; width: 6mm; height: 6mm; border-radius: 50%; background: var(--teal-dark); color: #fff; font-weight: 700; font-size: 8.5pt; margin-bottom: 1.5mm; }
+  .flow b { color: var(--navy); display: block; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9.6pt; }
+  th { text-align: left; color: var(--muted); font-weight: 650; font-size: 8.5pt; border-bottom: 0.4mm solid var(--line); padding: 1.5mm 2mm; }
+  tr { break-inside: avoid; }
+  h2 { break-after: avoid; }
+  td { border-bottom: 0.25mm solid var(--line); padding: 1.8mm 2mm; vertical-align: top; }
+  td:first-child { font-weight: 700; color: var(--navy); white-space: nowrap; width: 33mm; }
+  td.like { color: var(--muted); font-style: italic; width: 55mm; }
+
+  .pages { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm 5mm; }
+  .card { border: 0.3mm solid var(--line); border-radius: 3mm; padding: 3.5mm 4.5mm; break-inside: avoid; }
+  .card .num { color: var(--teal-dark); font-weight: 800; margin-right: 1.5mm; }
+  .card p { margin: 0 0 1.5mm; font-size: 9.8pt; }
+  .card p:last-child { margin: 0; }
+  .card .lbl { font-weight: 700; font-size: 8pt; letter-spacing: 0.06em; text-transform: uppercase; margin-right: 1mm; }
+  .card .what .lbl { color: var(--muted); }
+  .card .why .lbl { color: var(--teal-dark); }
+
+  ul.roles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 5mm; }
+  ul.roles li { border-left: 1.2mm solid var(--teal); padding: 1mm 0 1mm 3mm; font-size: 9.8pt; break-inside: avoid; }
+  ul.roles b { color: var(--navy); }
+
+  .foot { font-size: 8.5pt; color: var(--muted); border-top: 0.3mm solid var(--line); padding-top: 2.5mm; margin-top: 6mm; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M9 16a5 5 0 0 1 9-3l-4 6a5 5 0 1 0 9-3" fill="none" stroke="#16324f" stroke-width="3" stroke-linecap="round"/></svg>
+  <div>
+    <h1><span>Tsunagu</span>, explained simply</h1>
+    <p>What the website is about, how the idea works, and what each page shows you. "Tsunagu" (つなぐ) means "to connect" in Japanese.</p>
+  </div>
+</div>
+
+<section>
+  <div class="two">
+    <div class="box problem">
+      <h3>The problem</h3>
+      <p>When a big earthquake hits Japan, people give a lot of money to help. But the money is slow to arrive. After the 2011 Tohoku earthquake, only <strong>about 15%</strong> had reached victims three months later.</p>
+      <p>People also worry about where their money goes. <strong>74.1%</strong> of people in Japan feel uneasy about it, and there have been real cases of donations being stolen.</p>
+    </div>
+    <div class="box idea">
+      <h3>The idea</h3>
+      <p>Give money to relief groups <strong>quickly</strong>, but in <strong>small parts</strong>. Each part is only paid after the group shows proof it did the job.</p>
+      <p>Every step is written in a public record that nobody can secretly change, so anyone can check where the money went. Cheating becomes a bad deal.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>How a donation travels</h2>
+  <div class="flow">
+    <div><b>You give</b>You donate digital yen to a relief group's campaign.</div>
+    <div><b>It is locked</b>The money waits in a locked box (escrow). Nobody can grab it.</div>
+    <div><b>Group does a job</b>The group delivers help, like meals, and uploads proof.</div>
+    <div><b>Proof is checked</b>An AI helper and three human checkers look at the proof.</div>
+    <div><b>Part is paid</b>If it passes, that part is released. Then the next job starts.</div>
+  </div>
+  <p style="margin-top:3mm">If the proof looks wrong, the payment stops and the group can lose the deposit it put down. That is why honest work pays better than cheating.</p>
+</section>
+
+<section>
+  <h2>Who does what</h2>
+  <ul class="roles">
+    <li><b>Donor:</b> gives money and can track it to the end.</li>
+    <li><b>NPO (relief group):</b> puts down a deposit, does the work, and uploads proof.</li>
+    <li><b>AI helper:</b> reads every claim first and flags anything odd, like a receipt used twice.</li>
+    <li><b>Validators (checkers):</b> vote to approve or reject. Two of three must agree.</li>
+    <li><b>City office:</b> publishes a locked fingerprint of its victim list, so eligibility can be proved privately.</li>
+    <li><b>Smart contract:</b> a computer program on the blockchain that holds the money and follows the rules automatically.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Key words</h2>
+  <table>
+    <tr><th>Word</th><th>Simple meaning</th><th>It is like...</th></tr>
+    <tr><td>NPO</td><td>A non-profit group that helps people, not one that makes money.</td><td class="like">a volunteer team</td></tr>
+    <tr><td>Blockchain</td><td>A shared public record. Once something is written, it cannot be secretly changed.</td><td class="like">a notebook written in pen that everyone can read</td></tr>
+    <tr><td>Token</td><td>A digital point or coin that lives on the blockchain.</td><td class="like">arcade tokens</td></tr>
+    <tr><td>JPYC</td><td>A digital coin always worth ¥1. Donors use it to give.</td><td class="like">a digital ¥1 coin</td></tr>
+    <tr><td>TSG</td><td>Tsunagu's own token. Groups and checkers use it for deposits and votes.</td><td class="like">membership points</td></tr>
+    <tr><td>Escrow</td><td>Money held safely until a rule says it can be paid.</td><td class="like">a locked piggy bank</td></tr>
+    <tr><td>Tranche</td><td>One part of the total money, paid after one job is done.</td><td class="like">allowance paid chore by chore</td></tr>
+    <tr><td>Stake</td><td>A deposit a group puts down. It loses it if it is caught cheating.</td><td class="like">a deposit on a rented bike</td></tr>
+    <tr><td>Validator</td><td>A trusted checker, such as an accountant, who approves or rejects proof.</td><td class="like">a referee</td></tr>
+    <tr><td>Trust Badge</td><td>A score from 1 to 5 showing how reliable a group has been. It cannot be bought or sold.</td><td class="like">a report card</td></tr>
+    <tr><td>Hash</td><td>A short code made from a file. Change one letter and the code changes completely.</td><td class="like">a fingerprint</td></tr>
+    <tr><td>DAO</td><td>A group that makes decisions by voting, with the rules written in code.</td><td class="like">a class vote</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>What each page explains, and why it matters</h2>
+  <p style="color:var(--muted)">The site has 13 pages. Follow the "Next" button at the bottom of each page to see them in order.</p>
+  <div class="pages">
+    <div class="card">
+      <h3><span class="num">1</span>Home</h3>
+      <p class="what"><span class="lbl">Shows</span>The goal in one sentence, three real facts about slow and untrusted donations, and the idea in four steps.</p>
+      <p class="why"><span class="lbl">Why</span>It tells you in one minute what is wrong today and what Tsunagu wants to fix.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">2</span>Problem</h3>
+      <p class="what"><span class="lbl">Shows</span>The two ways people donate in Japan (slow but safe, or fast but hard to check) and a "trust game" you can play with sliders.</p>
+      <p class="why"><span class="lbl">Why</span>The game proves the key point: if cheating is easy and cheap, people will not trust a group. Small payments plus a deposit make honesty the smart choice.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">3</span>Compare</h3>
+      <p class="what"><span class="lbl">Shows</span>A table comparing Tsunagu with four existing systems on questions like "Is it fast?" and "Is there a cost to cheating?".</p>
+      <p class="why"><span class="lbl">Why</span>It shows that no current system does all of these things at once, which is the gap Tsunagu tries to fill.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">4</span>How it works</h3>
+      <p class="what"><span class="lbl">Shows</span>The eight steps a donation goes through, who does each step, and the technology behind it.</p>
+      <p class="why"><span class="lbl">Why</span>It is the full map of the system, so you can see that every step has a clear owner and a check.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">5</span>Campaigns</h3>
+      <p class="what"><span class="lbl">Shows</span>Three made-up relief groups raising money after a pretend earthquake, each with a Trust Badge level.</p>
+      <p class="why"><span class="lbl">Why</span>It shows that groups with different track records are treated differently, so a new, unproven group starts more carefully.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">6</span>Campaign detail</h3>
+      <p class="what"><span class="lbl">Shows</span>One group's money split into four parts. One part is flagged by the AI because a receipt was used twice. You press a button and watch the checkers vote.</p>
+      <p class="why"><span class="lbl">Why</span>This is the heart of the demo: you see a problem get caught, fixed and approved before any money moves.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">7</span>Donate</h3>
+      <p class="what"><span class="lbl">Shows</span>A pretend donation in four steps: pick an amount, choose how to pay, get a wallet, confirm. You get a receipt and a tracking link.</p>
+      <p class="why"><span class="lbl">Why</span>It shows giving can be as easy as online shopping, while you can still follow your money afterwards.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">8</span>Verify</h3>
+      <p class="what"><span class="lbl">Shows</span>Two checks. First, proving a victim is on the city's list without showing the whole list. Change one letter and the proof fails. Second, an AI that gives a claim a risk score.</p>
+      <p class="why"><span class="lbl">Why</span>It shows how people's privacy is protected while fake claims are still caught.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">9</span>Token</h3>
+      <p class="what"><span class="lbl">Shows</span>The two kinds of tokens and the Trust Badge, how the 100,000,000 TSG are shared out, and a calculator that estimates what the system could be worth.</p>
+      <p class="why"><span class="lbl">Why</span>It explains the money side: who holds what, and why the tokens have value. A sample from the course gives about ¥41.7 billion.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">10</span>Governance</h3>
+      <p class="what"><span class="lbl">Shows</span>Who makes decisions, example proposals, and three voting methods you can try on the same votes.</p>
+      <p class="why"><span class="lbl">Why</span>It shows that rules are decided fairly by the community, and that the voting method can change who wins.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">11</span>NPO dashboard</h3>
+      <p class="what"><span class="lbl">Shows</span>The site from a relief group's side: putting down a deposit, asking a support fund for help, and sending proof that a job is done.</p>
+      <p class="why"><span class="lbl">Why</span>It shows the system is fair to small groups too. One that cannot afford the deposit can borrow help instead of being shut out.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">12</span>Roadmap</h3>
+      <p class="what"><span class="lbl">Shows</span>The plan from this mock site (Dec 2026) to tests in 2027 and real use in 2028, plus the main risks.</p>
+      <p class="why"><span class="lbl">Why</span>It shows the idea has realistic next steps and is honest about what could go wrong.</p>
+    </div>
+    <div class="card" style="grid-column: span 2">
+      <h3><span class="num">13</span>About</h3>
+      <p class="what"><span class="lbl">Shows</span>A QR code to open the site on a phone, the team, a word list, and all 16 sources for the facts.</p>
+      <p class="why"><span class="lbl">Why</span>Every real number on the site can be checked against where it came from, which is the same "check it yourself" idea Tsunagu is built on.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Why it works, in three sentences</h2>
+  <div class="box idea">
+    <p><strong>1. Small parts:</strong> paying in parts means a cheater can only grab a little at a time.</p>
+    <p><strong>2. Something to lose:</strong> the deposit and the Trust Badge mean cheating costs more than it gains.</p>
+    <p><strong>3. Everyone can look:</strong> the public record means the community can check every payment.</p>
+  </div>
+</section>
+
+<section>
+  <div class="box problem">
+    <h3>Remember: this is a pretend demo</h3>
+    <p>Tsunagu is a classroom project, not a real service. All groups, people, wallets and payments on the site are made up, and no real money moves. Only the facts with a "Source" link are real.</p>
+  </div>
+  <p class="foot">Group 1 · Token Economy Theories and Applications B · Keio University · December 2026 · toruhrg.github.io/tokenecon_group1</p>
+</section>
+
+</body>
+</html>
