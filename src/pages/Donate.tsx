@@ -104,7 +104,7 @@ export default function Donate() {
         <div className="card flex flex-col gap-3">
           <h2 className="m-0 text-[1.1rem] font-bold">3. {t(method === 'yen' ? 'donate.step3.yen' : 'donate.step3')}</h2>
           {wallet ? (
-            <p className="m-0 flex flex-wrap items-center gap-2"><Icon name="check" className="text-teal-dark" /><span>{t('donate.wallet.connected')}</span><Addr value={wallet} /></p>
+            <p className="m-0 flex flex-wrap items-center gap-2"><Icon name="check" className="h-5 w-5 text-teal-dark" /><span>{t('donate.wallet.connected')}</span><Addr value={wallet} /></p>
           ) : (
             <button type="button" className="btn btn-secondary self-start" disabled={busy} onClick={() => randomWallet().then(setWallet)}>{t(method === 'yen' ? 'donate.wallet.create' : 'donate.wallet.connect')}</button>
           )}

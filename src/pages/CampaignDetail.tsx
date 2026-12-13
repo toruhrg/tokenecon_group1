@@ -164,7 +164,7 @@ export default function CampaignDetail() {
         </div>
         {!stakeOk && (
           <div className="flex items-start gap-2 rounded-xl border border-amber-dark/40 bg-amber-soft p-3 text-[0.93rem]">
-            <Icon name="alert" className="mt-0.5 text-amber-dark" />
+            <Icon name="alert" className="mt-0.5 h-5 w-5 text-amber-dark" />
             <p className="m-0 min-w-0 flex-1">{t('detail.stakeShort', { have: formatNumber(staked), need: formatNumber(required) })} <Link to="/npo">{t('detail.stakeShort.link')}</Link></p>
           </div>
         )}
