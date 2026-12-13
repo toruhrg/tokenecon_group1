@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tsunagu walkthrough stage</title>
+<style>
+  :root { --navy:#16324f; --navy-deep:#0d2236; --teal:#1f8a84; --teal-light:#9fd6d2; --amber:#e8a33d; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--navy-deep); font-family:-apple-system,"Helvetica Neue","Hiragino Sans",sans-serif; color:#fff; }
+  .bg { position:absolute; inset:0; background: radial-gradient(1200px 800px at 78% 50%, #1d4468 0%, var(--navy) 45%, var(--navy-deep) 100%); }
+  .blob { position:absolute; border-radius:50%; filter:blur(60px); opacity:.35; animation: drift 18s ease-in-out infinite alternate; }
+  .blob.a { width:520px; height:520px; background:var(--teal); left:-140px; bottom:-200px; }
+  .blob.b { width:380px; height:380px; background:var(--amber); right:-120px; top:-160px; opacity:.22; animation-duration:23s; }
+  @keyframes drift { to { transform: translate(60px,-40px) scale(1.12); } }
+
+  .brand { position:absolute; left:110px; top:78px; display:flex; align-items:center; gap:18px; font-weight:700; font-size:30px; }
+  .brand svg { width:56px; height:56px; }
+  .pill { font-size:19px; font-weight:700; color:#3b2703; background:var(--amber); border-radius:99px; padding:5px 16px; margin-left:8px; }
+
+  .copy { position:absolute; left:110px; top:250px; width:960px; }
+  .chapter { font-size:26px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--teal-light); display:flex; align-items:center; gap:16px; }
+  .chapter b { display:inline-flex; width:48px; height:48px; align-items:center; justify-content:center; border-radius:50%; background:var(--teal); color:#fff; letter-spacing:0; font-size:26px; }
+  .title { font-size:78px; line-height:1.08; font-weight:800; margin:26px 0 0; text-wrap:balance; }
+  .title em { font-style:normal; color:var(--amber); }
+  .text { font-size:36px; line-height:1.38; color:#dbe6f0; margin:30px 0 0; max-width:900px; text-wrap:pretty; }
+  .stat { margin-top:40px; display:inline-flex; align-items:baseline; gap:20px; background:rgb(255 255 255 / .08); border:2px solid rgb(255 255 255 / .16); border-radius:24px; padding:18px 32px; }
+  .stat b { font-size:76px; font-weight:800; color:var(--amber); line-height:1; }
+  .stat span { font-size:27px; color:#dbe6f0; max-width:520px; line-height:1.25; }
+  .copy > * { transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+  .copy.out > * { opacity:0; transform: translateY(26px); }
+  .copy.in > *:nth-child(2) { transition-delay:.07s; } .copy.in > *:nth-child(3) { transition-delay:.14s; } .copy.in > *:nth-child(4) { transition-delay:.21s; }
+  .stat[hidden] { display:none; }
+
+  .track { position:absolute; left:110px; bottom:84px; width:960px; display:flex; gap:10px; }
+  .seg { flex:1; height:10px; border-radius:9px; background:rgb(255 255 255 / .16); overflow:hidden; position:relative; }
+  .seg i { position:absolute; inset:0; background:var(--teal-light); transform-origin:left; transform:scaleX(0); transition: transform .5s ease; }
+  .seg.done i { transform:scaleX(1); }
+  .seg.now i { transform:scaleX(1); background:var(--amber); }
+  .labels { position:absolute; left:110px; bottom:44px; width:960px; display:flex; gap:10px; font-size:19px; color:#9db3c7; font-weight:600; }
+  .labels span { flex:1; } .labels span.now { color:#fff; }
+
+  .phone { position:absolute; left:1290px; top:40px; width:500px; height:1000px; border-radius:58px; background:#0a1a2a; box-shadow: 0 40px 90px rgb(0 0 0 / .55), inset 0 0 0 3px #2c4a66; transition: transform .9s cubic-bezier(.2,.8,.2,1), opacity .6s; }
+  .phone.away { transform: translateY(140px) scale(.94); opacity:0; }
+  .screen { position:absolute; left:16px; top:16px; width:468px; height:968px; border-radius:44px; overflow:hidden; background:#fff; }
+  iframe { width:390px; height:806.67px; border:0; transform:scale(1.2); transform-origin:0 0; display:block; }
+  .notch { position:absolute; left:50%; top:26px; width:110px; height:26px; margin-left:-55px; border-radius:20px; background:#0a1a2a; z-index:3; opacity:.0; }
+
+  .finger { position:absolute; left:0; top:0; width:64px; height:64px; margin:-32px 0 0 -32px; z-index:10; opacity:0; transform: translate(1540px,1150px); transition: transform .5s cubic-bezier(.3,.7,.2,1), opacity .25s; pointer-events:none; }
+  .finger.on { opacity:1; }
+  .finger i { position:absolute; inset:0; border-radius:50%; background:rgb(232 163 61 / .42); border:4px solid #fff; box-shadow:0 6px 18px rgb(0 0 0 / .35); }
+  .finger.press i { animation: press .32s ease; }
+  @keyframes press { 40% { transform:scale(.72); background:rgb(232 163 61 / .8); } }
+  .ripple { position:absolute; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; border:5px solid var(--amber); z-index:9; pointer-events:none; animation: ripple .6s ease-out forwards; }
+  @keyframes ripple { to { transform:scale(2.6); opacity:0; } }
+
+  .card { position:absolute; inset:0; z-index:20; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background: radial-gradient(1100px 700px at 50% 45%, #1d4468, var(--navy-deep)); transition: opacity .6s ease; }
+  .card.hide { opacity:0; pointer-events:none; }
+  .card svg { width:140px; height:140px; animation: pop .7s cubic-bezier(.2,1.4,.4,1) both; }
+  .card h1 { font-size:104px; margin:36px 0 0; font-weight:800; animation: rise .7s .15s both; }
+  .card h1 em { font-style:normal; color:var(--amber); }
+  .card p { font-size:42px; color:#dbe6f0; margin:22px 0 0; animation: rise .7s .3s both; }
+  .card .small { font-size:28px; color:#9db3c7; margin-top:44px; animation: rise .7s .45s both; }
+  .card .url { font-size:50px; font-weight:700; color:#fff; background:rgb(255 255 255 / .1); border:2px solid rgb(255 255 255 / .22); border-radius:22px; padding:14px 34px; margin-top:38px; animation: rise .7s .3s both; }
+  @keyframes pop { from { transform:scale(.4); opacity:0; } }
+  @keyframes rise { from { transform:translateY(30px); opacity:0; } }
+  #outro.hide * { animation:none; }
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="blob a"></div><div class="blob b"></div>
+
+<div class="brand">
+  <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M9 16a5 5 0 0 1 9-3l-4 6a5 5 0 1 0 9-3" fill="none" stroke="#16324f" stroke-width="3" stroke-linecap="round"/></svg>
+  Tsunagu <span style="font-weight:500;color:#9db3c7">site walkthrough</span> <span class="pill">Demo data</span>
+</div>
+
+<div class="copy out" id="copy">
+  <div class="chapter"><b id="num">1</b><span id="chap"></span></div>
+  <h2 class="title" id="title"></h2>
+  <p class="text" id="text"></p>
+  <div class="stat" id="stat" hidden><b id="statv"></b><span id="statl"></span></div>
+</div>
+
+<div class="track" id="track"></div>
+<div class="labels" id="labels"></div>
+
+<div class="phone away" id="phone"><div class="screen"><iframe id="site" src="http://localhost:4173/tokenecon_group1/"></iframe></div></div>
+<div class="finger" id="finger"><i></i></div>
+
+<div class="card" id="intro">
+  <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M9 16a5 5 0 0 1 9-3l-4 6a5 5 0 1 0 9-3" fill="none" stroke="#16324f" stroke-width="3" stroke-linecap="round"/></svg>
+  <h1>How <em>Tsunagu</em> works</h1>
+  <p>Fast, checkable disaster-relief donations in 60 seconds</p>
+  <p class="small">Classroom prototype · every campaign, wallet and payment is fictional</p>
+</div>
+<div class="card hide" id="outro">
+  <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M9 16a5 5 0 0 1 9-3l-4 6a5 5 0 1 0 9-3" fill="none" stroke="#16324f" stroke-width="3" stroke-linecap="round"/></svg>
+  <h1>Try it <em>yourself</em></h1>
+  <div class="url">toruhrg.github.io/tokenecon_group1</div>
+  <p class="small">Group 1 · Token Economy Theories and Applications B · Keio University<br>Demo data only. No real money moves.</p>
+</div>
+
+<script>
+  const CHAPTERS = ['Problem', 'Trust game', 'Tranches', 'Donate', 'Verify', 'Vote']
+  const $ = (id) => document.getElementById(id)
+  $('track').innerHTML = CHAPTERS.map(() => '<div class="seg"><i></i></div>').join('')
+  $('labels').innerHTML = CHAPTERS.map((c) => `<span>${c}</span>`).join('')
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+  window.stage = {
+    async caption({ n, chapter, title, text, stat }) {
+      const c = $('copy')
+      c.classList.remove('in'); c.classList.add('out')
+      await wait(300)
+      $('num').textContent = n; $('chap').textContent = chapter
+      $('title').innerHTML = title; $('text').textContent = text
+      $('stat').hidden = !stat
+      if (stat) { $('statv').textContent = stat[0]; $('statl').textContent = stat[1] }
+      document.querySelectorAll('.seg').forEach((s, i) => { s.className = 'seg' + (i < n - 1 ? ' done' : i === n - 1 ? ' now' : '') })
+      document.querySelectorAll('.labels span').forEach((s, i) => { s.className = i === n - 1 ? 'now' : '' })
+      void c.offsetWidth
+      c.classList.add('in'); c.classList.remove('out')
+    },
+    finger(x, y) { const f = $('finger'); f.classList.add('on'); f.style.transform = `translate(${x}px,${y}px)` },
+    hideFinger() { $('finger').classList.remove('on') },
+    press(x, y) {
+      const f = $('finger'); f.classList.remove('press'); void f.offsetWidth; f.classList.add('press')
+      const r = document.createElement('div'); r.className = 'ripple'; r.style.left = x + 'px'; r.style.top = y + 'px'
+      document.body.appendChild(r); setTimeout(() => r.remove(), 700)
+    },
+    start() { $('intro').classList.add('hide'); $('phone').classList.remove('away') },
+    end() { $('outro').classList.remove('hide'); $('finger').classList.remove('on') },
+    rect() { const r = $('site').getBoundingClientRect(); return { x: r.left, y: r.top, s: r.width / 390 } },
+  }
+</script>
+</body>
+</html>
